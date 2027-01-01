@@ -20,6 +20,18 @@
     });
   }
 
+  function setupDigitalSolutionsNav() {
+    document.querySelectorAll(".nav-links").forEach((nav) => {
+      if (nav.querySelector('a[href="digital-solutions.html"]')) return;
+      const link = document.createElement("a");
+      link.href = "digital-solutions.html";
+      link.textContent = "Digital Solutions";
+      link.className = "digital-solutions-nav-link";
+      const contactLink = nav.querySelector('a[href="contact.html"]');
+      nav.insertBefore(link, contactLink || null);
+    });
+  }
+
   function injectFinalStyles() {
     if (document.getElementById("ktws-final-production-styles")) return;
 
@@ -318,6 +330,7 @@
   function initKTWS() {
     injectFinalStyles();
     setupMenu();
+    setupDigitalSolutionsNav();
     createHub();
     makeQuoteFormSmart();
     setTimeout(makeQuoteFormSmart, 250);
